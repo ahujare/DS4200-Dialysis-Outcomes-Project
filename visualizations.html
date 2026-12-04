@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Ownership, Chains, and Geography: Disentangling the Drivers of U.S. Dialysis Facility Outcomes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <h1>Ownership, Chains, and Geography: Disentangling the Drivers of U.S. Dialysis Facility Outcomes</h1>
+   
+    <a href="index.html">Introduction</a>
+    <a href="visualizations.html">Visualizations</a>
+    <a href="conclusion.html">Conclusion</a>
+
+    <h2>Visualizations</h2>
+
+    <h3>Figure 1: Stacked bar chart of chain affiliation between ownership types</h3>
+    <iframe src="figures/figure_ownership_chain_mix_stacked.html" width="950" height="400"></iframe>
+    <p>
+        The for-profit and nonprofit sectors are made up of different kinds of 
+        facilities. Two companies dominate the for-profit sector: DaVita runs 
+        42% of for-profit facilities, and Fresenius runs 40%, so the majority
+        belong to just two chains. The nonprofit sector is much more spread out, 
+        with 60% being run by smaller chains, 37% being independent, and only 3% 
+        belonging to Fresenius. However, considering there are many more for-profit
+        facilities in the U.S. than nonprofit facilities, the dominance DaVita and 
+        Fresenius have over the market should not be understated. This also means 
+        that comparing for-profit and nonprofit facilities is essentially just 
+        comparing these two big national chains with everyone else.
+    </p>
+
+    <h3>Figure 2: Grouped boxplot of mortality rate by ownership type</h3>
+    <iframe src="figures/figure_mortality_by_owner_type_boxplot.html" width="900" height="450"></iframe>
+    <p>
+        When facilities are split by both chain status and tax status, the gap 
+        in mortality between for-profit and nonprofit facilities shows up only 
+        among independent facilities. For independent facilities, nonprofits have 
+        a median standardized mortality rate of 19.4%, compared with 24.1% for 
+        for-profits, leaving a gap of about 4.7 percentage points. The gap almost 
+        disappears among chain facilities with a difference of only 0.3 percentage 
+        points. This suggests that the finding that for-profit facilities have 
+        worse outcome metrics may be largely due to the independent for-profits 
+        rather than the large chains. However, considering the groups are very 
+        different in size (219 independent nonprofits versus 6,114 chain for-
+        profits), more data is needed to confirm this.
+    </p>
+
+    <h3>Figure 3: Dumbbell plot of state-level median mortality by tax status</h3>
+    <iframe src="figures/figure_state_ownership_mortality_dumbbell.html" width="900" height="850"></iframe>
+    <p>
+        State median facility mortality rates range from about 14.6% to 28.7%, but 
+        most intrastate gaps are small, usually around 2 percentage points. 
+        Interstate gaps in median mortality, however, vary widely. Additionally, 
+        for-profit medians are higher in only about 65% of the states shown. Thus, 
+        where a facility is located may matter more than its tax status. When 
+        highlighting states belonging to each region, a pattern emerges: facilities
+        in southern states tend to have higher median mortality rates regardless 
+        of facility tax status, whereas northern states cluster in the lower end of 
+        the range. It’s important to note that only states with at least five rated 
+        facilities of each type are included, and that states near the top 
+        (particularly Wyoming) that have exactly five of each are the least reliable 
+        data points.
+    </p>
+
+    <h3>Figure 4: Bar chart of the 10 best and 10 worst states by median hospitalization rate</h3>
+    <iframe src="figures/figure04_dialysis_best_worst_states.html" width="1100" height="550"></iframe>
+    <p>
+        After weighting each state’s median by how many facilities it is based on, 
+        the 10 best states average about 115 and the worst average about 155, a 
+        gap of roughly 40 points around the facility-weighted national average of 
+        142.2. Florida has the highest weighted rate (172.8), and Wyoming the 
+        lowest (109.4), and the best states sit about 21 to 33 points below the 
+        average while the worst sit about 7 to 31 points above it. Geography shows 
+        up in both groups. Six of the ten best states are in the West, while the 
+        worst group is led by the South (Florida, West Virginia, Texas, and 
+        Georgia) and the Northeast (New York, Massachusetts, and New Jersey).
+        Facility counts differ sharply between the groups, with seven of the ten 
+        best states having fewer than 60 rated facilities, and seven of the ten 
+        worst having 185 or more. Weighting did not change which 20 states make 
+        the lists, but it did change the order and the bar lengths for states with 
+        few facilities. Alaska, for example, falls from second best to ninth 
+        because its median rests on only seven rated facilities. It’s important to 
+        note that the weighted rates are adjusted values, not raw medians, and 
+        that small states such as Wyoming (10 rated facilities) and Alaska remain 
+        the least reliable bars on the chart.
+    </p>
+
+    <h3>Figure 5: Scatter plot of number of facilities vs. median hospitalization rate by state, with trendlines</h3>
+    <iframe src="figures/figure05_dialysis_state_scatter_interactive.html" width="950" height="650"></iframe>
+    <p>
+        States with more dialysis facilities tend to have higher median 
+        hospitalization rates, but the relationship is moderate and uneven. The 
+        overall trendline has a correlation of about 0.58 (log fit), and the curve 
+        rises steeply among small states before flattening out among the largest 
+        ones. When highlighting each region, a pattern emerges: the Northeast shows 
+        the strongest relationship (correlation about 0.74, log fit), followed by 
+        the Midwest (about 0.62, linear), West (about 0.57, log), and Territories 
+        (about 0.68, log). The South is the weakest (about 0.34, linear), because 
+        it contains both Florida, which has the highest median (173.1), and 
+        Maryland, which has one of the lowest (114.9). Several points also sit far 
+        from their trendlines. California and Texas have similar facility counts 
+        (734 and 745) but medians that differ by about 18 points. It's important to 
+        note that the Territories line rests on only five points, with the Virgin 
+        Islands (64.0 median from just 3 rated facilities) the lowest on the chart, 
+        so that line is the least reliable. These are also state-level correlations, 
+        so they don't show that adding facilities raises hospitalization rates.
+    </p>
+</body>
+</html>

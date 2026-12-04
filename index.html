@@ -3,47 +3,62 @@
 
 <head>
     <meta charset="utf-8">
-    <title>My Dream Career in Harm Reduction</title>
+    <title>Ownership, Chains, and Geography: Disentangling the Drivers of U.S. Dialysis Facility Outcomes</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <h1>My Dream Career in Harm Reduction</h1>
+    <h1>Ownership, Chains, and Geography: Disentangling the Drivers of U.S. Dialysis Facility Outcomes</h1>
 
-    <a href="index.html">Home</a>
-    <a href="exploring-harm-reduction.html">More On Harm Reduction</a>
+    <a href="index.html">Introduction</a>
+    <a href="visualizations.html">Visualizations</a>
+    <a href="conclusion.html">Conclusion</a>
 
-    <p>
-        Hello! My name is Reyna, and I am a Behavioral Neuroscience 
-        student with a minor in Data Science. I am currently applying 
-        to medical school where I hope to stay in either Boston or 
-        New York City. In the future, I hope to work in underserved 
-        populations in the field of either addiction medicine or 
-        psychiatry. I currently work at Boston Healthcare for the 
-        Homeless Program which is where I first got exposed to vulnerable 
-        populations who often have substance use disorders or mental 
-        health problems. I became interested in how I can support these 
-        patients through harm reduction, or the reducing of negative 
-        consequences associated with drug use.   
-    </p>
+    <h2>Topic Introduction</h2>
 
     <p>
-        Harm reduction is often considered an intermediary step in between
-        drug use and abstinence. By supporting patients with harm reduction 
-        instead of demanding abstinence from them, it allows for trust to 
-        build. This is essential to ensuring patients feel safe and 
-        comfortable in my care and are thus more successful in their 
-        recoveries. As a future physician, I want to be able to provide 
-        effective and sustainable care for my patients long-term. Working 
-        with underserved populations in addiction medicine and harm reduction
-        will allow me to fulfill these goals as well as improve patient 
-        outcomes, while maintaining long-term relationships with them.  
+        In 2023, there were 7,830 Medicare-certified dialysis facilities in 
+        the United States, serving over 500,000 patients with end-stage renal 
+        disease. Research has consistently linked for-profit ownership to worse 
+        patient outcomes. This includes a 2023 study that found that nearly 
+        two-thirds of the elevated mortality risk at for-profit facilities 
+        could be explained by reduced access to kidney transplants (Ku et al., 
+        2023). However, profit status and chain affiliation are closely 
+        intertwined, making it difficult to isolate which factor drives these 
+        differences. Segal et al. (2026) found that when independently owned 
+        facilities were acquired by dialysis chains, there was worsening clinical 
+        performance and small declines in patient experience. Building on this 
+        research, our project examines whether outcome gaps between for-profit and 
+        non-profit facilities persist within independent and chain-owned 
+        facilities separately, and whether geographic location explains more 
+        variation in outcomes than ownership structure does.
     </p>
 
-    <img src="images/benefits_of_establishing_a_long_term_relationship_blog-img.jpg">
+    <h2>Data Introduction</h2>
 
-    <h4>Contact Information</h2>
-    <a href="mailto:ahuja.re@northeastern.edu">School Email</a>
-    <a href="mailto:reyna.ahuja123@gmail.com">Personal Email</a>
+    <p>
+        Our data comes from the Centers for Medicare & Medicaid Services (CMS) 
+        Provider Data Catalog (https://data.cms.gov/provider-data/dataset/23ew-n7w9). 
+        It is a comprehensive list of dialysis facilities registered with Medicare, 
+        and the raw data contains 7490 rows (each being one facility) and 142 columns. 
+        After trimming, the data contains 26 columns, with features falling into four 
+        main groups:  
+    </p>
+
+    <ul>
+        <li>Identification and location: The network, facility_name, state, and zip_code features identify each facility and can be used to create geospatial visualizations. There’s a hierarchical relationship between the state and zip code features.</li>
+        <li>Ownership and structure: The profit_or_non_profit and chain_organization features describe who runs the facility and how they are structured. The certification_date feature can be used to determine years in operation.</li>
+        <li>Capacity and services: The number_of_patients_included_in_survival_summary and #_of_dialysis_stations features are the main indicators of the size of the facility. The late_shift and three different offers_[service] columns (in-center hemodialysis, peritoneal dialysis, and home hemodialysis training) describe the availability of care and treatment options.</li>
+        <li>Quality and outcomes: All of these features are numeric, and they make up the bulk of the columns. There are outcome measures such as rates for mortality, hospitalization, readmission, and transfusion, as well as the standardized ED visit ratio and standardized infection ratio. Process and clinical-care measures for each facility are covered by fistula rate and five percentage-based features on patients with the following: long-term catheter use, hypercalcemia, adequate Kt/V dialysis for hemodialysis and peritoneal dialysis (separately), and waitlisted status for a kidney transplant. Fistula rate and long-term catheter use should have a negative correlation, as patients typically use only one access type at a time. Finally, the five_star feature is a rating from CMS that summarizes each facility’s quality measures. In this way, it is somewhat duplicating the outcome measure columns—however, it is missing for facilities with not enough data and is a rather vague summary, so it may be best used as a supplementary feature rather than an independent predictor of quality.</li>
+    </ul>
+
+    <p>
+        The raw data contained many duplicate columns for each outcome measure 
+        feature (e.g., upper and lower confidence limits, number of patients included 
+        in each rate, etc.) and some other features that we chose to drop. The 
+        features selected represent what we believed to be the most important 
+        information (regarding location, size, treatment options, and ownership) as 
+        well as key quality indicators for dialysis facilities across the country.
+    </p>
 </body>
 </html>
